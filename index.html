@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나만의 데스크 만들기</title>
+</head>
+
+<body>
+    <header>
+        <a href="#hero">나는 누구인가 ?</a>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button id="hamburger" aria-label="메뉴열기">☰</button>
+    </header>
+    <main>
+        <!-- hero: 첫 인사 -->
+        <section id="hero">
+            <p>Hello! 👋</p>
+            <h1>저는 이창훈입니다.</h1>
+            <p>나는 프로그램 짜는 것을 좋아합니다</p>
+            <div>
+                <a href="#projects">View Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <img src="images/profile.jpg" alt="AI로 생성한 여성 프로필 이미지">
+            <p>AI로 생성한 여성 프로필 이미지</p>
+        </section>
+        
+        <section id="skills">
+            <h2>Skills</h2>
+            <div>
+                <article>
+                    <h3>HTML</h3>
+                    <p>시맨틱 마크업</p>
+                </article>
+                <article>
+                    <h3>CSS</h3>
+                    <p>Grid</p>
+                </article>
+                <article>
+                    <h3>JS</h3>
+                    <p>이벤트</p>
+                </article>
+                <article>
+                    <h3>Git</h3>
+                    <p>버전</p>
+                </article>
+            </div>
+        </section>
+        
+        <section id="projects">
+            <h2>Projects</h2>
+            <div id="projects-status"></div>
+            <div id="projects-grid"></div>
+        </section>
+        
+        <section id="contact">
+            <h2>Contact</h2>
+            <form id="contact-form" novalidate>
+                <div>
+                    <label for="name">이름</label>
+                    <input type="text" id="name">
+                    <p id="name-error"></p>
+                </div>
+                <div>
+                    <label for="email">이메일</label>
+                    <input type="email" id="email">
+                    <p id="email-error"></p>
+                </div>
+                <div>
+                    <label for="message">메시지</label>
+                    <input type="text" id="message">
+                    <p id="message-error"></p>
+                </div>
+
+                <button type="submit">Send</button>
+                <p id="form-success"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+    </footer>
+</body>
+
+</html>
