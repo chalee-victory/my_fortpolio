@@ -54,3 +54,15 @@ header > a {
 body {
   color: var(--color-text);
 }
+
+.hero-buttons {
+  display: flex;    /* 버튼 두 개를 가로로 */
+  gap: 12px;        /* 사이 간격 → 2번 문제 해결! */
+}
+
+.btn {
+  padding: 10px 20px;                       /* 안쪽 여백: 위아래 10, 양옆 20 */
+  border-radius: 999px;                     /* 아주 둥글게 → 알약 모양 */
+  background-color: var(--color-primary);   /* 대표색 이름표! */
+  color: white;                             /* 글자는 흰색 */
+}
