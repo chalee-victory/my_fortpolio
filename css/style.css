@@ -66,3 +66,20 @@ body {
   background-color: var(--color-primary);   /* 대표색 이름표! */
   color: white;                             /* 글자는 흰색 */
 }
+
+.btn:hover {
+  transform: translateY(-3px);   /* 위로 3px 살짝 떠오르기 */
+  opacity: 0.85;                 /* 살짝 투명하게 */
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
