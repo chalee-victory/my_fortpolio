@@ -5,10 +5,6 @@
 
 a {
   color: var(--color-primary);
-}
-
-a {
-  color: var(--color-primary);
   text-decoration: none;
 }
 
@@ -42,13 +38,10 @@ nav ul {                  /* "nav 안에 있는 ul" 만 골라서 */
   list-style: none;       /* 앞의 점(•) 없애기 */
 }
 
-nav {
-  margin-left: auto;      /* 왼쪽 여백을 "남는 만큼 전부" 차지 → 오른쪽으로 밀림 */
-}
-
 header > a {
-  font-size: 20 px;       /* 24 정도 추천 */
+  font-size: 20px;       /* 24 정도 추천 */
   font-weight: bold;
+  margin-right: auto  
 }
 
 body {
@@ -82,4 +75,19 @@ body {
   padding: 16px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== 모바일 기본: 메뉴 숨김 ===== */
+nav {
+  display: none;
+}
+
+/* ===== 태블릿 이상 (768px~): 메뉴 보이고 햄버거 숨김 ===== */
+@media (min-width: 768px) {
+  nav {
+    display: block;
+  }
+  #hamburger {
+    display: none;
+  }
 }
