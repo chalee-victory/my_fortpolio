@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>나만의 데스크 만들기</title>
+    <title>이창훈 | 포트폴리오</title>
+    <!-- 아래 두 줄을 index.html 의 head 안, title 줄 바로 아래에 붙여 넣으세요. -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+
 </head>
 
 <body>
@@ -36,9 +40,11 @@
         <section id="about">
             <h2>About Me</h2>
             <img src="images/profile.jpg" alt="AI로 생성한 여성 프로필 이미지">
-            <p>AI로 생성한 여성 프로필 이미지</p>
+            <p>아미사(AI에 미친 사내)</p>
+            <p>세상은 AI에 의해 결정된다는 굳센 믿음을... </p>
+            <p>양날의 검~ AI</p>
         </section>
-        
+
         <section id="skills">
             <h2>Skills</h2>
             <div>
@@ -60,13 +66,13 @@
                 </article>
             </div>
         </section>
-        
+
         <section id="projects">
             <h2>Projects</h2>
             <div id="projects-status"></div>
             <div id="projects-grid"></div>
         </section>
-        
+
         <section id="contact">
             <h2>Contact</h2>
             <form id="contact-form" novalidate>
@@ -82,16 +88,19 @@
                 </div>
                 <div>
                     <label for="message">메시지</label>
-                    <input type="text" id="message">
+                    <textarea id="message" rows="5"></textarea>
                     <p id="message-error"></p>
                 </div>
-
                 <button type="submit">Send</button>
                 <p id="form-success"></p>
             </form>
         </section>
     </main>
     <footer>
+        <p>&copy; 2026 이창훈. All rights reserved.</p>
+        <ul>
+            <li><a href="https://github.com/chalee-victory" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
     </footer>
 </body>
 
