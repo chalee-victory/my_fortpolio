@@ -135,6 +135,21 @@ nav {
   }
 }
 
+footer {
+  max-width: 1000px;
+  margin: 0 auto;              /* 가운데로 (header, main과 같은 폭) */
+  padding: 32px 16px;
+  text-align: center;          /* 글자 가운데 정렬 */
+}
+
+footer ul {
+  display: flex;
+  justify-content: center;     /* Flexbox 안에서 가로 가운데 */
+  gap: 16px;
+  list-style: none;            /* 점(•) 없애기 */
+  padding: 0;
+}
+
 /* ===== 데스크톱 (1024px~): 제목 크게 ===== */
 @media (min-width: 1024px) {
   h1 {

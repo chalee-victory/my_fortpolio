@@ -48,20 +48,20 @@
 
         <section id="skills">
             <h2>Skills</h2>
-            <div class = "skills-grid">
-                <article class = "card">
+            <div class="skills-grid">
+                <article class="card">
                     <h3>HTML</h3>
                     <p>시맨틱 마크업</p>
                 </article>
-                <article class = "card">
+                <article class="card">
                     <h3>CSS</h3>
                     <p>Grid</p>
                 </article>
-                <article class = "card">
+                <article class="card">
                     <h3>JS</h3>
                     <p>이벤트</p>
                 </article>
-                <article class = "card">
+                <article class="card">
                     <h3>Git</h3>
                     <p>버전</p>
                 </article>
@@ -92,7 +92,7 @@
                     <textarea id="message" rows="5"></textarea>
                     <p id="message-error"></p>
                 </div>
-                <button type="submit">Send</button>
+                <button type="submit" class="btn">Send</button>
                 <p id="form-success"></p>
             </form>
         </section>
@@ -103,6 +103,28 @@
             <li><a href="https://github.com/chalee-victory" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
     </footer>
+    
+    #contact-form {
+    max-width: 500px; /* 폼이 너무 넓지 않게 */
+    }
+
+    #contact-form label {
+    display: block; /* label을 한 줄 통째로 → 입력칸이 아래로 */
+    margin-top: 12px;
+    font-weight: bold;
+    }
+
+    #contact-form input,
+    #contact-form textarea {
+    width: 100%; /* 입력칸을 폼 폭에 꽉 차게 */
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font: inherit; /* 글꼴을 페이지와 같게 */
+    background-color: var(--color-card); /* 다크 모드도 대비! */
+    color: var(--color-text);
+    box-sizing: border-box; /* padding 포함해서 100% 맞추기 */
+    }
 </body>
 
 </html>
