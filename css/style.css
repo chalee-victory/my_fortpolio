@@ -1,6 +1,16 @@
 :root {
+  --color-bg: #ffffff;
+  /* 페이지 배경: 흰색 */
+  --color-card: #ffffff;
+  /* 카드 배경: 흰색 */
   --color-text: #222222;
   --color-primary: #e11d48;
+}
+
+[data-theme="dark"] {
+  --color-bg: #121212;       /* 배경: 거의 검정 */
+  --color-card: #1e1e1e;     /* 카드: 조금 밝은 검정 */
+  --color-text: #eeeeee;     /* 글자: 밝은 회색 */
 }
 
 a {
@@ -9,60 +19,83 @@ a {
 }
 
 main {
-  max-width: 1000px;   /* 아무리 화면이 넓어도 1000px 이상 퍼지지 마 */
-  margin: 0 auto;      /* 위아래 0, 양옆은 남는 공간을 똑같이 나눠 = 가운데 정렬 */
-  padding: 0 16px;     /* 휴대폰에서 글자가 화면 끝에 붙지 않게 양옆 여백 */
+  max-width: 1000px;
+  /* 아무리 화면이 넓어도 1000px 이상 퍼지지 마 */
+  margin: 0 auto;
+  /* 위아래 0, 양옆은 남는 공간을 똑같이 나눠 = 가운데 정렬 */
+  padding: 0 16px;
+  /* 휴대폰에서 글자가 화면 끝에 붙지 않게 양옆 여백 */
 }
 
 
 img {
   width: 200px;
-  height: 200px;        /* 높이도 같게 → 정사각형 상자 */
-  object-fit: cover;    /* 사진을 찌그러뜨리지 말고, 상자를 꽉 채운 뒤 넘치는 부분은 잘라내 */
+  height: 200px;
+  /* 높이도 같게 → 정사각형 상자 */
+  object-fit: cover;
+  /* 사진을 찌그러뜨리지 말고, 상자를 꽉 채운 뒤 넘치는 부분은 잘라내 */
   border-radius: 50%;
 }
 
 
 header {
-  display: flex;          /* 자식들(로고, nav, 버튼2개)을 가로 한 줄로 */
-  align-items: center;    /* 세로 방향 가운데 맞추기 (높이가 달라도 줄이 맞게) */
-  gap: 12px;              /* 자식들 사이 간격 */
-  max-width: 1000px;      /* main과 같은 폭으로 */
+  display: flex;
+  /* 자식들(로고, nav, 버튼2개)을 가로 한 줄로 */
+  align-items: center;
+  /* 세로 방향 가운데 맞추기 (높이가 달라도 줄이 맞게) */
+  gap: 12px;
+  /* 자식들 사이 간격 */
+  max-width: 1000px;
+  /* main과 같은 폭으로 */
   margin: 0 auto;
   padding: 16px;
 }
 
-nav ul {                  /* "nav 안에 있는 ul" 만 골라서 */
-  display: flex;           /* 가로 한 줄로 만드는 그 값 */
+nav ul {
+  /* "nav 안에 있는 ul" 만 골라서 */
+  display: flex;
+  /* 가로 한 줄로 만드는 그 값 */
   gap: 20px;
-  list-style: none;       /* 앞의 점(•) 없애기 */
+  list-style: none;
+  /* 앞의 점(•) 없애기 */
 }
 
-header > a {
-  font-size: 20px;       /* 24 정도 추천 */
+header>a {
+  font-size: 20px;
+  /* 24 정도 추천 */
   font-weight: bold;
-  margin-right: auto  
+  margin-right: auto;
 }
 
 body {
+  background-color: var(--color-bg);
   color: var(--color-text);
 }
 
 .hero-buttons {
-  display: flex;    /* 버튼 두 개를 가로로 */
-  gap: 12px;        /* 사이 간격 → 2번 문제 해결! */
+  display: flex;
+  /* 버튼 두 개를 가로로 */
+  gap: 12px;
+  /* 사이 간격 → 2번 문제 해결! */
 }
 
 .btn {
-  padding: 10px 20px;                       /* 안쪽 여백: 위아래 10, 양옆 20 */
-  border-radius: 999px;                     /* 아주 둥글게 → 알약 모양 */
-  background-color: var(--color-primary);   /* 대표색 이름표! */
-  color: white;                             /* 글자는 흰색 */
+  transition: transform 0.2s, opacity 0.2s;
+  padding: 10px 20px;
+  /* 안쪽 여백: 위아래 10, 양옆 20 */
+  border-radius: 999px;
+  /* 아주 둥글게 → 알약 모양 */
+  background-color: var(--color-primary);
+  /* 대표색 이름표! */
+  color: white;
+  /* 글자는 흰색 */
 }
 
 .btn:hover {
-  transform: translateY(-3px);   /* 위로 3px 살짝 떠오르기 */
-  opacity: 0.85;                 /* 살짝 투명하게 */
+  transform: translateY(-3px);
+  /* 위로 3px 살짝 떠오르기 */
+  opacity: 0.85;
+  /* 살짝 투명하게 */
 }
 
 .skills-grid {
@@ -71,7 +104,16 @@ body {
   gap: 16px;
 }
 
+.card:hover {
+  transform: translateY(-6px);
+  /* 위로 떠오르기: 마이너스 숫자! */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  /* 그림자를 더 크고 진하게 */
+}
+
 .card {
+  background-color: var(--color-card);
+  transition: transform 0.2s, box-shadow 0.2s;
   padding: 16px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -87,7 +129,15 @@ nav {
   nav {
     display: block;
   }
+
   #hamburger {
     display: none;
+  }
+}
+
+/* ===== 데스크톱 (1024px~): 제목 크게 ===== */
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 48px;
   }
 }
