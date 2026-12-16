@@ -52,6 +52,8 @@ header {
   /* main과 같은 폭으로 */
   margin: 0 auto;
   padding: 16px;
+  flex-wrap: wrap;
+  /* 한 줄에 안 들어가면 다음 줄로 넘기기 */
 }
 
 nav ul {
@@ -125,6 +127,12 @@ body {
 /* ===== 모바일 기본: 메뉴 숨김 ===== */
 nav {
   display: none;
+}
+
+nav.active {
+  display: block;   /* 이름표 붙으면 보여 줘 */
+  width: 100%;      /* 한 줄을 통째로 차지 */
+  order: 3;         /* 로고·버튼들 다음, 맨 아래 줄로 */
 }
 
 /* ===== 태블릿 이상 (768px~): 메뉴 보이고 햄버거 숨김 ===== */
