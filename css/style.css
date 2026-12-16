@@ -8,9 +8,12 @@
 }
 
 [data-theme="dark"] {
-  --color-bg: #121212;       /* 배경: 거의 검정 */
-  --color-card: #1e1e1e;     /* 카드: 조금 밝은 검정 */
-  --color-text: #eeeeee;     /* 글자: 밝은 회색 */
+  --color-bg: #121212;
+  /* 배경: 거의 검정 */
+  --color-card: #1e1e1e;
+  /* 카드: 조금 밝은 검정 */
+  --color-text: #eeeeee;
+  /* 글자: 밝은 회색 */
 }
 
 a {
@@ -137,17 +140,49 @@ nav {
 
 footer {
   max-width: 1000px;
-  margin: 0 auto;              /* 가운데로 (header, main과 같은 폭) */
+  margin: 0 auto;
+  /* 가운데로 (header, main과 같은 폭) */
   padding: 32px 16px;
-  text-align: center;          /* 글자 가운데 정렬 */
+  text-align: center;
+  /* 글자 가운데 정렬 */
 }
 
 footer ul {
   display: flex;
-  justify-content: center;     /* Flexbox 안에서 가로 가운데 */
+  justify-content: center;
+  /* Flexbox 안에서 가로 가운데 */
   gap: 16px;
-  list-style: none;            /* 점(•) 없애기 */
+  list-style: none;
+  /* 점(•) 없애기 */
   padding: 0;
+}
+
+#contact-form {
+  max-width: 500px;
+  /* 폼이 너무 넓지 않게 */
+}
+
+#contact-form label {
+  display: block;
+  /* label을 한 줄 통째로 → 입력칸이 아래로 */
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  /* 입력칸을 폼 폭에 꽉 차게 */
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font: inherit;
+  /* 글꼴을 페이지와 같게 */
+  background-color: var(--color-card);
+  /* 다크 모드도 대비! */
+  color: var(--color-text);
+  box-sizing: border-box;
+  /* padding 포함해서 100% 맞추기 */
 }
 
 /* ===== 데스크톱 (1024px~): 제목 크게 ===== */
