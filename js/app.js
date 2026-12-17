@@ -8,3 +8,20 @@ hamburger.addEventListener('click', () => {
   // 3) 상태 바꾸기: active 이름표가 없으면 붙이고, 있으면 떼기
   nav.classList.toggle('active');                     // 힌트: "켰다 껐다"를 영어로 (t로 시작, 6글자)
 });
+
+// ===== 다크 모드 =====
+// 1) 찾기: 🌙 버튼과 html 태그
+const themeToggle = document.querySelector('#theme-toggle');
+const html = document.documentElement;
+
+// 2) 사건 연결: 🌙 를 클릭하면
+themeToggle.addEventListener('click', () => {
+  // 3) 지금 어두운 상태인지 확인
+  if (html.getAttribute('data-theme') === 'dark') {
+    // 어두우면 → 이름표 떼기 (밝게)
+    html.removeAttribute('data-theme');
+  } else {
+    // 밝으면 → 이름표 붙이기 (어둡게)
+    html.setAttribute('data-theme', 'dark');
+  }
+});
