@@ -116,7 +116,8 @@ body
 | 기능 | 사용한 방법 |
 |---|---|
 | ☰ 햄버거 메뉴 | `querySelector('#hamburger')`로 버튼 찾기, `addEventListener('click', ...)`, `nav.classList.toggle('active')` |
-| 🌙 다크 모드 | _(예정)_ html 태그의 `data-theme` 속성 붙이기·떼기 + `localStorage`로 기억 |
+| 🌙 다크 모드 | `document.documentElement`(html 태그)에 `setAttribute('data-theme', 'dark')` / `removeAttribute`, `if / else`로 현재 상태를 보고 반대로 전환 |
+| 다크 모드 기억 | 클릭할 때 `localStorage.setItem('theme', ...)`로 저장, 페이지가 열릴 때 `localStorage.getItem('theme')`을 읽어 dark면 바로 적용 |
 
 ---
 
@@ -139,6 +140,7 @@ body
 | 2026-12-14 | HTML 마무리 (About, Footer, CSS/JS 연결), CSS 시작 (원형 사진, 가운데 정렬, Flexbox 메뉴줄, 변수, 버튼, Skills Grid, 모바일 퍼스트 768px) |
 | 2026-12-15 | 1024px 제목 크게, 카드 hover, 다크 모드 색 변수 |
 | 2026-12-16 | Footer 가운데, Contact 폼 꾸미기, **첫 JavaScript: ☰ 햄버거 메뉴** |
+| 2026-12-17 | 🌙 다크 모드 버튼 + `localStorage`로 새로고침 후에도 유지 |
 
 ---
 

@@ -14,14 +14,21 @@ hamburger.addEventListener('click', () => {
 const themeToggle = document.querySelector('#theme-toggle');
 const html = document.documentElement;
 
+// 페이지가 열리면: 수첩에 dark 라고 적혀 있으면 다크로 시작
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+  html.setAttribute('data-theme', 'dark');
+}
+
 // 2) 사건 연결: 🌙 를 클릭하면
 themeToggle.addEventListener('click', () => {
-  // 3) 지금 어두운 상태인지 확인
   if (html.getAttribute('data-theme') === 'dark') {
     // 어두우면 → 이름표 떼기 (밝게)
     html.removeAttribute('data-theme');
+    localStorage.setItem('theme', 'light');   // ★ 수첩에 light 라고 적기
   } else {
     // 밝으면 → 이름표 붙이기 (어둡게)
     html.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');    // ★ 수첩에 dark 라고 적기
   }
 });
