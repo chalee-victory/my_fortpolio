@@ -94,9 +94,29 @@ body
 |---|---|---|
 | 본문 가운데 정렬 | `max-width` + `margin: 0 auto` | 넓은 화면에서 글이 너무 퍼지지 않게 |
 | 메뉴줄 | **Flexbox** (`display: flex`, `align-items`, `gap`) | 한 줄(1차원)로 나란히 놓는 배치 |
-| 메뉴 오른쪽 정렬 | `nav { margin-left: auto }` | 남는 공간을 왼쪽에 몰아 메뉴를 오른쪽으로 밀기 |
+| 로고 왼쪽, 나머지 오른쪽 | 로고에 `margin-right: auto` | 남는 공간을 로고 오른쪽에 몰아 메뉴와 버튼을 오른쪽으로 밀기 |
 | 메뉴 4개 가로 배치 | `nav ul { display: flex }` | Flex는 바로 아래 자식에만 적용되므로 ul에도 따로 지정 |
 | 원형 프로필 사진 | `width`/`height` 같게 + `object-fit: cover` + `border-radius: 50%` | 세로로 긴 사진을 찌그러뜨리지 않고 정원으로 |
+| 색 관리 | CSS 변수 (`:root`의 `--color-bg`, `--color-card`, `--color-text`, `--color-primary`) | 색을 한곳에서 바꾸고, 다크 모드에서 변수만 덮어쓰기 |
+| 다크 모드 색 | `[data-theme="dark"]` 에서 같은 변수를 어두운 값으로 | html 태그에 속성 하나만 붙이면 전체 색이 바뀜 |
+| 알약 버튼 | `.btn` (`border-radius: 999px`, padding) + `:hover` 에 `translateY`, `transition` | 누를 수 있는 버튼임을 보여 주고 부드럽게 반응 |
+| Skills 카드 배치 | **Grid** `repeat(auto-fit, minmax(180px, 1fr))` | 화면 폭에 따라 한 줄 카드 수가 저절로 바뀜(2차원 배치) |
+| 카드 입체감 | `box-shadow` + `:hover` 에 위로 뜨기 | 카드가 떠 있는 느낌, 마우스 반응 |
+| 반응형 | **모바일 퍼스트**: 기본은 휴대폰, `@media (min-width: 768px)`, `(min-width: 1024px)` 로 덧붙이기 | 작은 화면부터 설계하고 넓어질 때 규칙 추가 |
+| 모바일 메뉴 | 기본 `nav { display: none }`, `nav.active { display: block; width: 100%; order: 3 }` + header `flex-wrap: wrap` | ☰ 를 누르면 메뉴가 아래 줄에 나타남 |
+| Contact 폼 | label `display: block`, 입력칸 `width: 100%` + `box-sizing: border-box` | 글자 아래 입력칸, 폭 넘침 없이 꽉 차게 |
+| Footer | `text-align: center`, `ul`은 flex + `justify-content: center` | 가운데 정렬 |
+
+---
+
+## 4-1. JavaScript 설계 _(작성 중)_
+
+기본 원칙: **사건(event) → 상태(state) → 화면(render)**. JS는 class나 속성(이름표)만 바꾸고, 보이는 모양은 CSS가 담당한다.
+
+| 기능 | 사용한 방법 |
+|---|---|
+| ☰ 햄버거 메뉴 | `querySelector('#hamburger')`로 버튼 찾기, `addEventListener('click', ...)`, `nav.classList.toggle('active')` |
+| 🌙 다크 모드 | _(예정)_ html 태그의 `data-theme` 속성 붙이기·떼기 + `localStorage`로 기억 |
 
 ---
 
@@ -116,7 +136,9 @@ body
 |---|---|
 | 2026-12-10 | 화면 설계도(와이어프레임) 작성, HTML 뼈대 (header / main / section 5개 / footer) |
 | 2026-12-11 | Git 저장소 시작, `.gitignore` 작성, 첫 커밋, GitHub 연결 |
-| 2026-12-14 | HTML 마무리 (About, Footer, CSS/JS 연결), CSS 시작 (원형 사진, 가운데 정렬, Flexbox 메뉴줄) |
+| 2026-12-14 | HTML 마무리 (About, Footer, CSS/JS 연결), CSS 시작 (원형 사진, 가운데 정렬, Flexbox 메뉴줄, 변수, 버튼, Skills Grid, 모바일 퍼스트 768px) |
+| 2026-12-15 | 1024px 제목 크게, 카드 hover, 다크 모드 색 변수 |
+| 2026-12-16 | Footer 가운데, Contact 폼 꾸미기, **첫 JavaScript: ☰ 햄버거 메뉴** |
 
 ---
 
