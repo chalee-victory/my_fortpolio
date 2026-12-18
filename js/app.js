@@ -58,3 +58,305 @@ window.addEventListener('scroll', () => {            // 빈칸①: "스크롤" �
 scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+// =====================================================================
+// 여기부터 아래는 12/18 과제 마무리 단계에서 추가한 코드입니다.
+// 위의 직접 작성한 코드(햄버거, 다크 모드, 스크롤)는 그대로 두고,
+// 같은 원리 "사건(event) → 상태(state) → 화면(render)" 으로 이어서 만들었습니다.
+// =====================================================================
+
+
+// ===== 햄버거 메뉴 보완 =====
+// (1) 메뉴가 열렸는지 화면 읽기 프로그램에도 알려 주고, 아이콘을 ☰ / ✕ 로 바꾸기
+const updateHamburger = () => {
+  const isOpen = nav.classList.contains('active');      // 상태 읽기: 지금 열렸나?
+  hamburger.setAttribute('aria-expanded', String(isOpen));
+  hamburger.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+  hamburger.textContent = isOpen ? '✕' : '☰';
+};
+
+// 위쪽 햄버거 click 코드가 먼저 실행되어 active 를 바꾼 뒤, 이 코드가 아이콘을 맞춤
+hamburger.addEventListener('click', updateHamburger);
+
+// (2) 메뉴 링크를 누르면 메뉴 닫기 (이동한 뒤에도 메뉴가 화면을 가리지 않게)
+const navLinks = document.querySelectorAll('nav a');
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('active');
+    updateHamburger();
+  });
+});
+
+
+// ===== 다크 모드 보완 =====
+// (1) 보너스: 저장된 설정이 없으면 운영체제(시스템)의 다크 모드 설정을 따르기
+if (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  html.setAttribute('data-theme', 'dark');
+}
+
+// (2) 버튼 아이콘을 현재 테마에 맞추기: 어두우면 ☀️(밝게 바꾸기), 밝으면 🌙(어둡게 바꾸기)
+const updateThemeIcon = () => {
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+  themeToggle.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
+};
+
+updateThemeIcon();                                    // 페이지가 열릴 때 한 번
+themeToggle.addEventListener('click', updateThemeIcon); // 위쪽 click 코드가 테마를 바꾼 다음 아이콘 맞춤
+
+
+// ===== 스크롤 등장 애니메이션 (IntersectionObserver) =====
+// 센서등처럼: 섹션이 화면에 20% 이상 들어오면 visible 이름표를 붙인다.
+const REVEAL_THRESHOLD = 0.2;
+const revealSections = document.querySelectorAll('section');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ isIntersecting, target }) => {   // 구조분해 할당으로 필요한 값만 꺼내기
+    if (isIntersecting) {
+      target.classList.add('visible');
+      revealObserver.unobserve(target);               // 한 번 나타났으면 더 지켜보지 않기
+    }
+  });
+}, { threshold: REVEAL_THRESHOLD });
+
+revealSections.forEach((section) => {
+  section.classList.add('reveal');   // JS가 직접 숨김 이름표를 붙임 → JS가 고장 나도 내용은 보임
+  revealObserver.observe(section);
+});
+
+
+// ===== Contact 폼 유효성 검사 =====
+// 상태: 각 입력칸이 "올바른가 / 틀렸나(에러 문구)" → 화면: 에러 문구와 빨간 테두리 표시/숨김
+const contactForm = document.querySelector('#contact-form');
+const formSuccess = document.querySelector('#form-success');
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // "글자@글자.글자" 모양인지 확인
+
+// 입력칸마다: 어떤 칸인지, 에러를 어디에 쓸지, 어떻게 검사할지(규칙)
+const fields = [
+  {
+    input: document.querySelector('#name'),
+    error: document.querySelector('#name-error'),
+    validate: (value) => (value === '' ? '이름을 입력해 주세요.' : ''),
+  },
+  {
+    input: document.querySelector('#email'),
+    error: document.querySelector('#email-error'),
+    validate: (value) => {
+      if (value === '') return '이메일을 입력해 주세요.';
+      if (!EMAIL_PATTERN.test(value)) return '이메일 형식이 올바르지 않아요. (예: name@example.com)';
+      return '';
+    },
+  },
+  {
+    input: document.querySelector('#message'),
+    error: document.querySelector('#message-error'),
+    validate: (value) => {
+      if (value === '') return '메시지를 입력해 주세요.';
+      if (value.length < 10) return `메시지는 10자 이상 적어 주세요. (지금 ${value.length}자)`;
+      return '';
+    },
+  },
+];
+
+// 한 칸 검사 → 에러 상태를 화면에 반영하고, 통과했는지 true/false 돌려주기
+const validateField = ({ input, error, validate }) => {
+  const message = validate(input.value.trim());
+  error.textContent = message;                          // 에러 문구 표시 (없으면 빈칸 = 숨김)
+  input.classList.toggle('invalid', message !== '');    // 틀렸으면 빨간 테두리
+  input.setAttribute('aria-invalid', String(message !== ''));
+  return message === '';
+};
+
+// input 사건: 한 번 검사를 받은(touched) 칸은 글자를 칠 때마다 바로 다시 검사
+fields.forEach((field) => {
+  field.input.addEventListener('input', () => {
+    formSuccess.textContent = '';
+    if (field.input.classList.contains('touched')) {
+      validateField(field);
+    }
+  });
+});
+
+// submit 사건: 새로고침(기본 동작)을 막고, 전부 검사한 뒤 성공 메시지
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  fields.forEach(({ input }) => input.classList.add('touched'));
+  const results = fields.map(validateField);            // 칸마다 true/false 배열
+  const isAllValid = results.every((ok) => ok);
+
+  if (!isAllValid) {
+    formSuccess.textContent = '';
+    const firstInvalid = fields.find((field, index) => !results[index]);
+    firstInvalid.input.focus();                         // 첫 번째 틀린 칸으로 커서 이동
+    return;
+  }
+
+  const name = fields[0].input.value.trim();
+  formSuccess.textContent = `${name}님, 메시지가 접수되었어요! 빠르게 답장드릴게요. 😊`;
+  contactForm.reset();
+  fields.forEach(({ input }) => {
+    input.classList.remove('touched', 'invalid');
+    input.removeAttribute('aria-invalid');
+  });
+});
+
+
+// ===== Projects: GitHub API 연동 =====
+// 상태 4가지: loading(로딩 중) / success(성공) / error(실패) / empty(빈 상태)
+// 사건(페이지 열림, 다시 시도, 필터 클릭) → setProjectState(상태 변경) → renderProjects(화면 다시 그리기)
+const GITHUB_USERNAME = 'chalee-victory';
+const API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
+const ALL = '전체';
+const NO_LANGUAGE = '기타';
+
+const projectsStatus = document.querySelector('#projects-status');
+const projectsGrid = document.querySelector('#projects-grid');
+const projectsFilter = document.querySelector('#projects-filter');
+
+// 화면을 그리는 데 필요한 모든 정보를 한곳에 모아 둔 "상태"
+const projectState = {
+  status: 'loading',
+  repos: [],
+  filter: ALL,
+  errorMessage: '',
+};
+
+// 상태를 바꾸면 항상 화면을 다시 그린다 (React의 setState → render 와 같은 생각)
+const setProjectState = (changes) => {
+  Object.assign(projectState, changes);
+  renderProjects();
+};
+
+// 저장소 설명 등 외부 글자를 innerHTML 에 넣기 전에 태그로 해석되지 않게 바꾸기 (보안)
+const escapeHTML = (text) =>
+  String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+// 저장소 하나 → 카드 HTML 한 덩어리 (구조분해 할당 + 템플릿 리터럴)
+const createProjectCard = ({ name, description, html_url, language, stargazers_count, updated_at }) => {
+  const updated = new Date(updated_at).toLocaleDateString('ko-KR');
+  return `
+    <article class="card project-card">
+      <h3><a href="${escapeHTML(html_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a></h3>
+      <p class="project-desc">${description ? escapeHTML(description) : '설명이 아직 없어요.'}</p>
+      <ul class="project-meta">
+        <li class="project-lang">${escapeHTML(language ?? NO_LANGUAGE)}</li>
+        <li>⭐ ${stargazers_count}</li>
+        <li>업데이트 ${updated}</li>
+      </ul>
+    </article>
+  `;
+};
+
+// 언어 목록으로 필터 버튼 만들기: ['전체', 'Python', 'HTML', ...]
+const renderFilterButtons = () => {
+  const languages = [...new Set(projectState.repos.map(({ language }) => language ?? NO_LANGUAGE))];
+  const buttons = [ALL, ...languages];
+
+  projectsFilter.innerHTML = buttons
+    .map((lang) => {
+      const isActive = lang === projectState.filter;
+      return `<button type="button" class="filter-btn${isActive ? ' active' : ''}" data-lang="${escapeHTML(lang)}" aria-pressed="${isActive}">${escapeHTML(lang)}</button>`;
+    })
+    .join('');
+};
+
+// 상태를 보고 Projects 섹션 전체를 다시 그리기
+const renderProjects = () => {
+  const { status, repos, filter, errorMessage } = projectState;
+
+  if (status === 'loading') {
+    projectsFilter.innerHTML = '';
+    projectsGrid.innerHTML = '';
+    projectsStatus.innerHTML = `
+      <div class="status-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>로딩 중...</p>
+      </div>`;
+    return;
+  }
+
+  if (status === 'error') {
+    projectsFilter.innerHTML = '';
+    projectsGrid.innerHTML = '';
+    projectsStatus.innerHTML = `
+      <div class="status-box error">
+        <p class="status-title">프로젝트를 불러올 수 없습니다.</p>
+        <p class="status-detail">${escapeHTML(errorMessage)}</p>
+        <button type="button" class="btn retry-btn">다시 시도</button>
+      </div>`;
+    return;
+  }
+
+  if (status === 'empty') {
+    projectsFilter.innerHTML = '';
+    projectsGrid.innerHTML = '';
+    projectsStatus.innerHTML = `
+      <div class="status-box">
+        <p>표시할 프로젝트가 없습니다.</p>
+      </div>`;
+    return;
+  }
+
+  // status === 'success'
+  renderFilterButtons();
+  const visibleRepos = filter === ALL
+    ? repos
+    : repos.filter(({ language }) => (language ?? NO_LANGUAGE) === filter);   // filter: 조건에 맞는 것만
+
+  projectsStatus.innerHTML = '';
+  projectsGrid.innerHTML = visibleRepos.map(createProjectCard).join('');      // map: 데이터 → 카드 HTML
+};
+
+// GitHub API 에서 저장소 목록 가져오기 (fetch + async/await + try/catch)
+const loadProjects = async () => {
+  setProjectState({ status: 'loading', errorMessage: '' });
+
+  try {
+    const response = await fetch(API_URL);
+
+    if (response.status === 403) {
+      throw new Error('GitHub API 요청 한도(인증 없이 시간당 60회)를 넘었어요. 잠시 후 다시 시도해 주세요.');
+    }
+    if (!response.ok) {
+      throw new Error(`GitHub 서버 응답 오류 (상태 코드 ${response.status})`);
+    }
+
+    const data = await response.json();
+    const repos = data.filter(({ fork }) => !fork);     // 남의 저장소를 복사한 fork 는 빼기
+
+    setProjectState({
+      status: repos.length === 0 ? 'empty' : 'success',
+      repos,
+      filter: ALL,
+    });
+  } catch (error) {
+    const message = error instanceof TypeError
+      ? '인터넷 연결을 확인해 주세요.'                     // fetch 자체가 실패(네트워크 끊김 등)
+      : error.message;
+    setProjectState({ status: 'error', errorMessage: message });
+  }
+};
+
+// 다시 시도 버튼: 버튼이 매번 새로 그려지므로, 바깥 상자에 한 번만 연결(이벤트 위임)
+projectsStatus.addEventListener('click', (event) => {
+  if (event.target.closest('.retry-btn')) {
+    loadProjects();
+  }
+});
+
+// 필터 버튼 클릭 → 필터 상태 변경 → 목록 다시 그리기
+projectsFilter.addEventListener('click', (event) => {
+  const button = event.target.closest('.filter-btn');
+  if (button) {
+    setProjectState({ filter: button.dataset.lang });
+  }
+});
+
+// 페이지가 열리면 바로 불러오기
+loadProjects();
