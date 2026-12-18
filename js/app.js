@@ -177,8 +177,31 @@ fields.forEach((field) => {
   });
 });
 
-// submit 사건: 새로고침(기본 동작)을 막고, 전부 검사한 뒤 성공 메시지
-contactForm.addEventListener('submit', (event) => {
+// ===== 메일 실제 전송 (보너스 3: Formspree) =====
+// Formspree(formspree.io)에 가입해서 받은 폼 ID를 아래 따옴표 안에 넣으면 실제 메일이 와요.
+// 예: 주소가 https://formspree.io/f/xyzabcd 이면 'xyzabcd'
+// 비워 두면 "데모 모드": 검사와 성공 메시지만 보여 주고 메일은 보내지 않아요.
+const FORMSPREE_ID = 'mwlbnqak';
+const FORMSPREE_URL = `https://formspree.io/f/${FORMSPREE_ID}`;
+const submitButton = contactForm.querySelector('button[type="submit"]');
+
+// 전송이 끝나면 입력칸과 검사 표시를 처음 상태로 되돌리기
+const resetContactForm = () => {
+  contactForm.reset();
+  fields.forEach(({ input }) => {
+    input.classList.remove('touched', 'invalid');
+    input.removeAttribute('aria-invalid');
+  });
+};
+
+// 전송 상태 → 화면: 보내는 중 / 성공 / 실패 문구와 버튼 잠금
+const showSendStatus = (text, isError = false) => {
+  formSuccess.textContent = text;
+  formSuccess.classList.toggle('send-error', isError);
+};
+
+// submit 사건: 새로고침(기본 동작)을 막고, 전부 검사한 뒤 메일 전송 → 결과 메시지
+contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   fields.forEach(({ input }) => input.classList.add('touched'));
@@ -186,19 +209,40 @@ contactForm.addEventListener('submit', (event) => {
   const isAllValid = results.every((ok) => ok);
 
   if (!isAllValid) {
-    formSuccess.textContent = '';
+    showSendStatus('');
     const firstInvalid = fields.find((field, index) => !results[index]);
     firstInvalid.input.focus();                         // 첫 번째 틀린 칸으로 커서 이동
     return;
   }
 
   const name = fields[0].input.value.trim();
-  formSuccess.textContent = `${name}님, 메시지가 접수되었어요! 빠르게 답장드릴게요. 😊`;
-  contactForm.reset();
-  fields.forEach(({ input }) => {
-    input.classList.remove('touched', 'invalid');
-    input.removeAttribute('aria-invalid');
-  });
+
+  // 데모 모드: 아직 Formspree ID가 없으면 메일은 보내지 않고 검사 통과만 알려 주기
+  if (FORMSPREE_ID === '') {
+    showSendStatus(`${name}님, 입력 확인 완료! (아직 메일 연결 전이라 실제로 보내지지는 않았어요.)`);
+    resetContactForm();
+    return;
+  }
+
+  submitButton.disabled = true;                         // 두 번 누르기 방지
+  showSendStatus('보내는 중...');
+
+  try {
+    const response = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(contactForm),                  // name, email, message 칸을 그대로 담기
+    });
+    if (!response.ok) {
+      throw new Error(`전송 실패 (${response.status})`);
+    }
+    showSendStatus(`${name}님, 메시지가 잘 전달되었어요! 빠르게 답장드릴게요. 😊`);
+    resetContactForm();
+  } catch (error) {
+    showSendStatus('메시지를 보내지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 

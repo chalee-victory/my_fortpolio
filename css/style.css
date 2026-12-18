@@ -956,3 +956,13 @@ header > a::after {
 #hero .highlight {
   white-space: nowrap;
 }
+
+/* 메일 전송 실패 문구는 빨간색, 보내는 중에는 버튼 흐리게 */
+#form-success.send-error {
+  color: var(--color-error);
+}
+
+#contact-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
