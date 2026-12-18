@@ -736,3 +736,223 @@ footer p {
     transition: none;
   }
 }
+
+/* ----- 12/18 색 조정 요청: 로고·이름은 짙은 청색, Hero 제목은 회색 ----- */
+:root {
+  --color-navy: #1e3a8a;        /* 짙은 청색 (로고, 이름 강조) */
+  --color-heading-gray: #4b5563; /* Hero 제목 회색 */
+}
+
+[data-theme="dark"] {
+  --color-navy: #93c5fd;        /* 어두운 배경에서는 밝은 청색이어야 잘 보임 */
+  --color-heading-gray: #d1d5db;
+}
+
+header > a {
+  color: var(--color-navy);
+}
+
+#hero h1 {
+  color: var(--color-heading-gray);
+}
+
+#hero .highlight {
+  color: var(--color-navy);
+}
+
+/* ----- 12/18 디자인 요청 1: 로고와 메뉴 사이 가로줄 ----- */
+/* 로고(a)를 flex로 만들고, ::after 로 남는 공간을 채우는 선을 그림 */
+header > a {
+  display: flex;
+  align-items: center;
+  flex: 1;                 /* 로고 + 선이 남는 공간을 모두 차지 */
+  gap: 20px;
+}
+
+header > a::after {
+  content: '';
+  flex: 1;                 /* 선이 남는 폭만큼 늘어남 */
+  height: 2px;
+  margin-right: 8px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--color-navy), var(--color-primary));
+  opacity: 0.35;
+}
+
+/* ----- 12/18 디자인 요청 2: Hero 인사말을 박스로 ----- */
+.hero-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 56px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--color-hero-from), var(--color-hero-to));
+  box-shadow: 0 12px 32px rgba(30, 58, 138, 0.10);
+}
+
+:root {
+  --color-hero-from: #eff6ff;   /* 아주 옅은 하늘색 */
+  --color-hero-to: #fff1f3;     /* 아주 옅은 분홍색 */
+}
+
+[data-theme="dark"] {
+  --color-hero-from: #172033;
+  --color-hero-to: #2a1a1f;
+}
+
+@media (min-width: 768px) {
+  .hero-card {
+    padding: 80px 48px;
+  }
+}
+
+/* ----- 12/18 디자인 요청 3: 메뉴줄과 박스 사이 간격 줄이기 + 크리스마스 강아지 ----- */
+#hero {
+  min-height: auto;          /* 화면 높이 가득 채우던 것을 풀어 위쪽 빈 공간 줄이기 */
+  padding-top: 130px;        /* 강아지 머리가 들어갈 만큼만 남기기 */
+  padding-bottom: var(--space-lg);
+}
+
+.hero-card {
+  position: relative;        /* 강아지를 이 박스 기준으로 위치시키기 */
+}
+
+/* 강아지 그림: 위쪽 img 규칙(200px 원형)을 덮어써서 원래 모양 그대로 */
+.hero-dog {
+  position: absolute;
+  top: -120px;               /* 그림 속 박스 선(아래에서 30px)이 박스 윗변에 딱 맞도록 */
+  right: 10%;
+  width: 200px;
+  height: auto;
+  border-radius: 0;
+  object-fit: contain;
+  pointer-events: none;      /* 그림이 버튼 클릭을 막지 않게 */
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+}
+
+@media (max-width: 767px) {
+  #hero {
+    padding-top: 100px;
+  }
+
+  .hero-dog {
+    top: -84px;
+    right: 6%;
+    width: 140px;
+  }
+}
+
+/* 한국어 제목이 글자 중간에서 줄바꿈되지 않게 (단어 단위로 넘기기) */
+#hero h1 {
+  word-break: keep-all;
+}
+
+/* 강아지 왼쪽 옆에 빨간 코 사슴 (같은 크기, 위치만 왼쪽으로) */
+.hero-reindeer {
+  right: calc(10% + 170px);
+}
+
+@media (max-width: 767px) {
+  .hero-reindeer {
+    right: calc(6% + 118px);
+  }
+}
+
+/* ----- 12/18 실사 강아지 이미지로 교체 ----- */
+/* 이미지 높이의 약 84% 지점이 가슴 끝(박스 윗변), 그 아래는 앞발 */
+.hero-puppy {
+  width: 130px;
+  top: -180px;
+  right: 10%;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+}
+
+.hero-reindeer {
+  right: calc(10% + 95px);
+}
+
+#hero {
+  padding-top: 190px;
+}
+
+@media (max-width: 767px) {
+  #hero {
+    padding-top: 130px;
+  }
+
+  .hero-puppy {
+    width: 85px;
+    top: -118px;
+    right: 8%;
+  }
+
+  .hero-reindeer {
+    right: calc(8% + 55px);
+  }
+}
+
+/* ----- 12/18 두 번째 실사 강아지 (사슴 왼쪽) ----- */
+/* 이 이미지는 높이의 약 83% 지점이 가슴 끝(박스 윗변) */
+.hero-puppy2 {
+  width: 130px;
+  top: -168px;
+  right: calc(10% + 240px);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+}
+
+@media (max-width: 767px) {
+  .hero-puppy2 {
+    width: 85px;
+    top: -110px;
+    right: calc(8% + 155px);
+  }
+}
+
+/* ----- 12/18 산타 썰매 그림: 박스 왼쪽 위 빈 공간 ----- */
+/* 그림 높이의 약 88% 지점(눈 바닥)이 박스 윗변에 오도록 */
+.hero-sleigh {
+  display: none;             /* 휴대폰은 공간이 좁아서 숨김 */
+}
+
+@media (min-width: 768px) {
+  .hero-sleigh {
+    display: block;
+    width: 270px;
+    top: -150px;
+    left: 2%;
+    right: auto;
+    filter: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-sleigh {
+    width: 360px;
+    top: -184px;
+  }
+}
+
+/* ----- 12/18 강아지 2마리 제거: 사슴을 오른쪽 자리로, 휴대폰 위쪽 여백 줄이기 ----- */
+.hero-reindeer {
+  right: 10%;
+}
+
+@media (max-width: 767px) {
+  #hero {
+    padding-top: 100px;
+  }
+
+  .hero-reindeer {
+    right: 8%;
+  }
+}
+
+/* ----- 12/18 Hello! 글자 1.3배 (18px → 24px) ----- */
+.hero-eyebrow {
+  font-size: 24px;
+}
+
+/* 이름(AI CHALEE)은 중간에서 줄이 나뉘지 않게 */
+#hero .highlight {
+  white-space: nowrap;
+}
