@@ -32,3 +32,29 @@ themeToggle.addEventListener('click', () => {
     localStorage.setItem('theme', 'dark');    // ★ 수첩에 dark 라고 적기
   }
 });
+
+// ===== 스크롤 기능 =====
+const header = document.querySelector('header');
+const scrollTopBtn = document.querySelector('#scroll-top');
+
+// 창을 스크롤할 때마다 실행
+window.addEventListener('scroll', () => {            // 빈칸①: "스크롤" 사건 이름 (영어 소문자)
+  // ② 60px 넘으면 메뉴줄에 scrolled 이름표
+  if (window.scrollY > 60 ) {                      // 빈칸②: 과제의 메뉴줄 기준 숫자
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+
+  // ③ 300px 넘으면 맨 위로 버튼에 show 이름표
+  if (window.scrollY > 300 ) {                      // 빈칸③: 과제의 버튼 기준 숫자
+    scrollTopBtn.classList.add('show');
+  } else {
+    scrollTopBtn.classList.remove('show');
+  }
+});
+
+// ↑ 버튼을 누르면 맨 위(0)로 부드럽게
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});

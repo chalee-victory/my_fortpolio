@@ -130,9 +130,12 @@ nav {
 }
 
 nav.active {
-  display: block;   /* 이름표 붙으면 보여 줘 */
-  width: 100%;      /* 한 줄을 통째로 차지 */
-  order: 3;         /* 로고·버튼들 다음, 맨 아래 줄로 */
+  display: block;
+  /* 이름표 붙으면 보여 줘 */
+  width: 100%;
+  /* 한 줄을 통째로 차지 */
+  order: 3;
+  /* 로고·버튼들 다음, 맨 아래 줄로 */
 }
 
 /* ===== 태블릿 이상 (768px~): 메뉴 보이고 햄버거 숨김 ===== */
@@ -191,6 +194,54 @@ footer ul {
   color: var(--color-text);
   box-sizing: border-box;
   /* padding 포함해서 100% 맞추기 */
+}
+
+/* ① 부드러운 스크롤: 이 한 줄이면 메뉴 이동이 스르륵 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 메뉴줄을 화면 위에 붙여 두기 (스크롤해도 따라옴) */
+header {
+  position: sticky;
+  /* 스크롤해도 위에 붙어 있기 */
+  top: 0;
+  z-index: 10;
+  /* 다른 것들보다 위에 보이기 */
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* ② 60px 내리면 JS가 scrolled 이름표를 붙임 → 배경과 그림자 */
+header.scrolled {
+  background-color: var(--color-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 메뉴로 이동했을 때 제목이 메뉴줄에 가려지지 않게 */
+section {
+  scroll-margin-top: 80px;
+}
+
+/* ③ 맨 위로 버튼: 평소엔 숨김, 오른쪽 아래 고정 */
+#scroll-top {
+  display: none;
+  position: fixed;
+  /* 화면 기준으로 고정 */
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* 300px 내리면 JS가 show 이름표를 붙임 → 보이기 */
+#scroll-top.show {
+  display: block;
 }
 
 /* ===== 데스크톱 (1024px~): 제목 크게 ===== */
