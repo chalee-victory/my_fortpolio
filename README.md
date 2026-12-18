@@ -16,7 +16,7 @@
 |---|---|
 | 언어 | HTML5, CSS3, JavaScript (ES6+) |
 | 외부 라이브러리 | 사용하지 않음 (웹 폰트 Noto Sans KR만 Google Fonts에서 사용, 과제에서 허용) |
-| API | GitHub REST API `https://api.github.com/users/chalee-victory/repos` |
+| API | GitHub REST API `https://api.github.com/users/chalee-victory/repos`, Formspree(문의 폼 메일 전송) |
 | 개발 환경 | VS Code + Live Server, Microsoft Edge / Chrome 개발자 도구 |
 | 버전 관리 · 배포 | Git, GitHub, GitHub Pages |
 
@@ -30,7 +30,9 @@ My_FortPolio/
 ├── js/
 │   └── app.js        모든 동작 (이벤트, 상태, GitHub API)
 ├── images/
-│   └── profile.jpg   프로필 사진 (원본 7.6MB PNG를 53KB JPG로 줄여 사용)
+│   ├── profile.jpg   프로필 사진 (원본 7.6MB PNG를 53KB JPG로 줄여 사용)
+│   ├── santa-sleigh.webp, red-nose-reindeer.svg   Hero 크리스마스 장식
+│   └── screenshots/  README용 화면 사진
 └── README.md
 ```
 `index.html`의 `head`에서 `css/style.css`를 `link`로, `js/app.js`를 **`defer`** 를 붙인 `script`로 연결했습니다.
@@ -209,15 +211,33 @@ const setProjectState = (changes) => {
 
 ## 6. 스크린샷
 
-> 완성본에서 직접 찍어 추가할 예정입니다.
+> 실제 화면을 찍은 사진입니다. 상태 처리(로딩·에러·빈 상태) 3장은 일부러 그 상황을 만들어 찍었습니다.
 
-| 데스크톱 | 모바일 | 다크 모드 |
-|---|---|---|
-| _(추가 예정)_ | _(추가 예정)_ | _(추가 예정)_ |
+### 데스크톱 (라이트 / 다크 모드)
 
-| 로딩 / 에러 / 빈 상태 | 폼 에러 표시 | 모바일 메뉴 열림 |
+| 라이트 모드 | 다크 모드 |
+|---|---|
+| <img src="images/screenshots/desktop.webp" alt="데스크톱 첫 화면: 산타 썰매와 사슴 장식, 저는 AI CHALEE 입니다"> | <img src="images/screenshots/dark.webp" alt="다크 모드 첫 화면"> |
+
+### 모바일 (메뉴 닫힘 / 열림)
+
+| 모바일 화면 | ☰ 메뉴 열림 |
+|---|---|
+| <img src="images/screenshots/mobile.webp" alt="모바일 화면: About 사진과 아래에서 위로 흐르는 시"> | <img src="images/screenshots/mobile-menu.webp" alt="모바일에서 햄버거 메뉴를 연 화면"> |
+
+### Projects (GitHub API 카드)
+
+<img src="images/screenshots/projects.webp" alt="GitHub API로 불러온 저장소 카드와 언어 필터 버튼">
+
+### 상태 처리: 로딩 / 에러 / 빈 상태
+
+| 로딩 중 | 에러 + 다시 시도 | 빈 상태 |
 |---|---|---|
-| _(추가 예정)_ | _(추가 예정)_ | _(추가 예정)_ |
+| <img src="images/screenshots/state-loading.webp" alt="로딩 중 스피너"> | <img src="images/screenshots/state-error.webp" alt="프로젝트를 불러올 수 없습니다 메시지와 다시 시도 버튼"> | <img src="images/screenshots/state-empty.webp" alt="표시할 프로젝트가 없습니다 메시지"> |
+
+### 폼 유효성 검사 (빈 칸으로 Send를 눌렀을 때)
+
+<img src="images/screenshots/form-error.webp" alt="이름, 이메일, 메시지 칸 아래에 빨간 에러 문구가 표시된 화면">
 
 ---
 
