@@ -110,14 +110,21 @@ themeToggle.addEventListener('click', updateThemeIcon); // 위쪽 click 코드�
 const REVEAL_THRESHOLD = 0.2;
 const revealSections = document.querySelectorAll('section');
 
+// 문제: 휴대폰에서 Projects처럼 화면보다 5배 이상 긴 섹션은 아무리 스크롤해도 20%가 한꺼번에 보이지 않아
+//       영영 나타나지 않았음. → "섹션의 20%" 또는 "화면 높이의 20%"만큼 보이면 나타나게 기준을 보완.
+const isEnoughVisible = ({ intersectionRatio, intersectionRect, rootBounds }) =>
+  intersectionRatio >= REVEAL_THRESHOLD ||
+  (rootBounds !== null && intersectionRect.height >= rootBounds.height * REVEAL_THRESHOLD);
+
 const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(({ isIntersecting, target }) => {   // 구조분해 할당으로 필요한 값만 꺼내기
-    if (isIntersecting) {
+  entries.forEach((entry) => {
+    const { isIntersecting, target } = entry;         // 구조분해 할당으로 필요한 값만 꺼내기
+    if (isIntersecting && isEnoughVisible(entry)) {
       target.classList.add('visible');
       revealObserver.unobserve(target);               // 한 번 나타났으면 더 지켜보지 않기
     }
   });
-}, { threshold: REVEAL_THRESHOLD });
+}, { threshold: [0, 0.05, 0.1, 0.15, REVEAL_THRESHOLD] });   // 긴 섹션도 조금씩 보일 때마다 다시 검사
 
 revealSections.forEach((section) => {
   section.classList.add('reveal');   // JS가 직접 숨김 이름표를 붙임 → JS가 고장 나도 내용은 보임
