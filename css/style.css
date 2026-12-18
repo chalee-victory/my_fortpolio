@@ -1081,3 +1081,55 @@ header > a::after {
   background-color: var(--color-navy);              /* 언어 배지: 청색 바탕 */
   color: var(--color-bg);                           /* 글씨는 배경색(라이트=흰색, 다크=검정) */
 }
+
+/* ----- About: 6줄 높이의 투명 상자 안에서 시가 아래에서 위로 흐르기 ----- */
+.poem-scroller {
+  --poem-line: 30px;                 /* 한 줄 높이 */
+  min-width: 0;
+  max-width: 520px;
+  height: calc(var(--poem-line) * 6);   /* 딱 6줄만 보이는 창 */
+  overflow: hidden;                  /* 창 밖의 줄은 숨기기 */
+  margin-top: var(--space-sm);
+  padding: 0 4px;
+  background: transparent;           /* 투명 상자 */
+  /* 위아래 끝을 흐리게: 글이 아래에서 스르륵 나타나 위로 스르륵 사라짐 */
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+.poem-track {
+  animation: poem-rise 45s linear infinite;
+}
+
+#about .poem-verse p {   /* #about을 붙여 "첫 문장 빨간 강조" 규칙이 시 연마다 적용되지 않게 */
+  margin: 0 0 var(--poem-line);      /* 연(단락) 사이에 한 줄 띄우기 */
+  font-size: 17px;
+  line-height: var(--poem-line);
+  color: var(--color-text);
+  font-weight: 400;
+  word-break: keep-all;
+}
+
+/* 마우스를 올리면 잠깐 멈춰서 읽을 수 있게 */
+.poem-scroller:hover .poem-track {
+  animation-play-state: paused;
+}
+
+/* 같은 시가 2번 이어져 있으므로, 절반(-50%)만큼 올라가면 처음과 똑같은 모습 → 끊김 없이 반복 */
+@keyframes poem-rise {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+@media (min-width: 768px) {
+  #about .poem-scroller {
+    grid-column: 2;
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 멈춘 상태로 보여 주기 */
+@media (prefers-reduced-motion: reduce) {
+  .poem-track {
+    animation: none;
+  }
+}
