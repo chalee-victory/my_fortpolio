@@ -966,3 +966,118 @@ header > a::after {
   opacity: 0.6;
   cursor: wait;
 }
+
+/* ----- Skills 보강: 아이콘 + 설명 + 기술 태그 (카드 6개 = 데스크톱 3칸 x 2줄) ----- */
+.skills-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 24px;
+}
+
+.skill-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.skill-card h3 {
+  margin: 0;
+}
+
+.skill-card p {
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;   /* 태그는 카드 맨 아래로 */
+  padding: var(--space-sm) 0 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--color-soft);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ----- Skills hover: 마우스를 올리면 떠오르며 대표색으로 강조 ----- */
+.skill-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);                       /* 위로 더 높이 떠오르기 */
+  border-color: var(--color-primary);                /* 테두리를 대표색(빨강)으로 */
+  background-color: var(--color-soft);               /* 배경을 연분홍으로 */
+  box-shadow: 0 14px 28px rgba(225, 29, 72, 0.18);   /* 빨간 기운이 도는 그림자 */
+}
+
+.skill-icon {
+  display: inline-block;
+  align-self: flex-start;          /* 아이콘 크기만큼만 차지 (가로로 늘어나지 않게) */
+  transform-origin: left bottom;   /* 왼쪽 아래를 기준으로 커지기 → 제목과 안 겹침 */
+  transition: transform 0.25s ease;
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.2) rotate(-8deg);               /* 아이콘이 커지며 살짝 기울기 */
+}
+
+.skill-tags li {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.skill-card:hover .skill-tags li {
+  background-color: var(--color-primary);            /* 태그가 빨강 바탕 + 흰 글씨로 */
+  color: #fff;
+}
+
+/* ----- Projects hover: 마우스를 올리면 떠오르며 청색으로 강조 (Skills는 빨강, Projects는 청색) ----- */
+:root {
+  --color-navy-soft: #eff6ff;        /* 아주 옅은 하늘색 (카드 배경) */
+}
+
+[data-theme="dark"] {
+  --color-navy-soft: #16213a;        /* 어두운 남색 (다크모드 카드 배경) */
+}
+
+.project-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-navy);
+  background-color: var(--color-navy-soft);
+  box-shadow: 0 14px 28px rgba(30, 58, 138, 0.2);   /* 푸른 기운이 도는 그림자 */
+}
+
+.project-card h3 a {
+  transition: color 0.25s ease;
+}
+
+.project-card:hover h3 a,
+.project-card h3 a:hover {
+  color: var(--color-navy);                         /* 저장소 이름도 청색으로 */
+}
+
+.project-lang {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.project-card:hover .project-lang {
+  background-color: var(--color-navy);              /* 언어 배지: 청색 바탕 */
+  color: var(--color-bg);                           /* 글씨는 배경색(라이트=흰색, 다크=검정) */
+}
