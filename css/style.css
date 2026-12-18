@@ -1133,3 +1133,20 @@ header > a::after {
     animation: none;
   }
 }
+
+/* ----- About 사진 90%로 줄이기 (모바일 200→180px, 태블릿 이상 220→198px) ----- */
+#about img {
+  width: 180px;
+  height: 180px;
+}
+
+@media (min-width: 768px) {
+  #about {
+    grid-template-columns: 198px 1fr;   /* 사진 칸도 사진 크기에 맞춰 줄이기 */
+  }
+
+  #about img {
+    width: 198px;
+    height: 198px;
+  }
+}
